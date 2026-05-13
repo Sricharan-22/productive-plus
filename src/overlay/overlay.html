@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productive+</title>
+    <link rel="stylesheet" href="./overlay.css" />
+  </head>
+  <body>
+    <div class="shell" data-expanded="false">
+      <aside class="panel">
+        <div class="panel-backdrop"></div>
+        <div class="panel-content">
+          <header class="hero">
+            <h1 id="heroTitle">Hey Sri, let's start to work.</h1>
+            <p class="hero-copy" id="heroCopy">
+              This edge companion keeps your day moving in focused one-hour sprints.
+            </p>
+          </header>
+
+          <section class="card card-start" id="startCard">
+            <p class="card-label">Work Kickoff</p>
+            <h2>Start your day with intention.</h2>
+            <p>Press start and the first 1 hour focus timer begins right away.</p>
+            <button class="primary-btn" id="startButton">Start Work</button>
+          </section>
+
+          <section class="card card-timer hidden" id="timerCard">
+            <div class="timer-head">
+              <div>
+                <p class="card-label">Current Cycle</p>
+                <h2 id="timerTitle">Focus hour in progress</h2>
+              </div>
+              <div class="pulse-ring" id="pulseRing"></div>
+            </div>
+
+            <div class="timer-box">
+              <p class="timer-caption" id="timerStateLabel">Time left</p>
+              <div class="timer" id="timerDisplay">01:00:00</div>
+              <div class="meter">
+                <div class="meter-fill" id="meterFill"></div>
+              </div>
+            </div>
+
+            <p class="status-message" id="statusMessage">Ready when you are.</p>
+
+            <div class="actions">
+              <button class="secondary-btn" id="pauseButton">Pause</button>
+              <button class="secondary-btn hidden" id="resumeButton">Resume</button>
+              <button class="ghost-btn" id="dashboardButton">Open Dashboard</button>
+              <button class="danger-btn" id="endDayButton">End Day</button>
+            </div>
+          </section>
+
+          <section class="card card-summary">
+            <div class="summary-head">
+              <div>
+                <p class="card-label">Today So Far</p>
+                <h2 id="summaryTitle">No hours logged yet</h2>
+              </div>
+              <p class="summary-total" id="summaryHours">0h 0m</p>
+            </div>
+            <div class="summary-grid">
+              <div>
+                <span class="summary-kicker">Completed Hours</span>
+                <strong id="summaryCompleted">0</strong>
+              </div>
+              <div>
+                <span class="summary-kicker">Pause Time</span>
+                <strong id="summaryPauses">0m</strong>
+              </div>
+            </div>
+            <div class="timeline-preview" id="timelinePreview"></div>
+          </section>
+
+          <section class="drawer hidden" id="pauseDrawer">
+            <div class="drawer-head">
+              <p class="card-label">Pause Work</p>
+              <button class="drawer-close" id="pauseCloseButton">x</button>
+            </div>
+            <h3>Why are you paused?</h3>
+            <textarea id="pauseReason" rows="4" placeholder="Meeting, call, lunch, urgent break..."></textarea>
+            <button class="primary-btn" id="pauseConfirmButton">Save Pause Reason</button>
+          </section>
+
+          <section class="drawer hidden" id="updateDrawer">
+            <div class="drawer-head">
+              <p class="card-label">Hourly Update</p>
+              <span class="nap-pill">Take a 2 min nap</span>
+            </div>
+            <h3>How did your last hour go?</h3>
+            <p class="drawer-copy">
+              Capture what moved, what got blocked, and what you want to push next.
+            </p>
+
+            <div class="editor-toolbar">
+              <button class="toolbar-btn" data-command="bold"><strong>B</strong></button>
+              <button class="toolbar-btn" data-command="italic"><em>I</em></button>
+              <button class="toolbar-btn" data-command="insertUnorderedList">List</button>
+            </div>
+
+            <div
+              id="hourlyEditor"
+              class="editor"
+              contenteditable="true"
+              data-placeholder="Write your one-hour update here..."
+            ></div>
+
+            <button class="primary-btn" id="submitUpdateButton">Save Update + Start Next Hour</button>
+          </section>
+
+          <section class="drawer hidden" id="endDayDrawer">
+            <div class="drawer-head">
+              <p class="card-label">Day Summary</p>
+              <button class="drawer-close" id="endDayCloseButton">x</button>
+            </div>
+            <h3 id="endDayHeading">Nice work today.</h3>
+            <div class="end-day-metrics" id="endDayMetrics"></div>
+            <div class="end-day-timeline" id="endDayTimeline"></div>
+          </section>
+        </div>
+      </aside>
+
+      <div class="edge-rail">
+        <div class="edge-handle" title="Drag from the top area to move the panel">
+          <div class="edge-drag-zone" aria-hidden="true"></div>
+          <button class="edge-toggle" id="toggleButton" aria-label="Toggle productive panel">
+            <span id="toggleGlyph">&lt;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./overlay.js"></script>
+  </body>
+</html>

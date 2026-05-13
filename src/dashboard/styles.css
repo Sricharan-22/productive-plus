@@ -1,0 +1,230 @@
+:root {
+  --bg: #f6efe3;
+  --ink: #1f2430;
+  --muted: #5e6470;
+  --panel: rgba(255, 255, 255, 0.78);
+  --panel-border: rgba(31, 36, 48, 0.08);
+  --shadow: 0 24px 60px rgba(102, 74, 38, 0.14);
+  --sunrise-a: #efbf67;
+  --sunrise-b: #de7f46;
+  --mint-a: #94d1a9;
+  --mint-b: #4b8f7a;
+  --ember-a: #eb9380;
+  --ember-b: #c55f5b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(250, 224, 176, 0.75), transparent 30%),
+    linear-gradient(180deg, #fffaf2, var(--bg));
+}
+
+.dashboard-shell {
+  padding: 32px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.login-panel {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+}
+
+.login-card,
+.panel-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.login-card {
+  width: min(100%, 480px);
+  padding: 32px;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  color: #8c632c;
+}
+
+.login-card h1,
+.topbar h1,
+.panel-card h2 {
+  margin: 10px 0 8px;
+  font-family: "Aptos Display", "Aptos", sans-serif;
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.login-form label,
+.date-controls label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.login-form input,
+.date-controls input {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid rgba(31, 36, 48, 0.12);
+  padding: 0 14px;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.login-form button,
+.secondary-btn {
+  min-height: 46px;
+  border-radius: 14px;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.login-form button {
+  background: linear-gradient(135deg, var(--sunrise-a), var(--sunrise-b));
+  color: #24170c;
+  font-weight: 700;
+}
+
+.error-text {
+  min-height: 18px;
+  margin: 0;
+  color: #c85a52;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.date-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.secondary-btn {
+  padding: 0 18px;
+  background: white;
+  border: 1px solid rgba(31, 36, 48, 0.1);
+}
+
+.hero-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 26px 0;
+}
+
+.stat-card {
+  min-height: 160px;
+  padding: 24px;
+  border-radius: 28px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow);
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 42px;
+  font-family: "Aptos Display", "Aptos", sans-serif;
+}
+
+.sunrise {
+  background: linear-gradient(135deg, var(--sunrise-a), var(--sunrise-b));
+}
+
+.mint {
+  background: linear-gradient(135deg, var(--mint-a), var(--mint-b));
+}
+
+.ember {
+  background: linear-gradient(135deg, var(--ember-a), var(--ember-b));
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 18px;
+}
+
+.panel-card {
+  padding: 22px;
+}
+
+.timeline-list,
+.history-list {
+  display: grid;
+  gap: 14px;
+}
+
+.timeline-card,
+.history-card {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(31, 36, 48, 0.08);
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.timeline-card strong,
+.history-card strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.timeline-card .meta,
+.history-card .meta {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.timeline-card .note {
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .dashboard-shell {
+    padding: 18px;
+  }
+
+  .topbar,
+  .date-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-strip,
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}

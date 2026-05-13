@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productive+ Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="dashboard-shell">
+      <section class="login-panel" id="loginPanel">
+        <div class="login-card">
+          <p class="eyebrow">Productive+</p>
+          <h1>Track the whole day without losing the edge.</h1>
+          <p>Sign in to review hour-wise updates, pause reasons, and total work time.</p>
+          <form id="loginForm" class="login-form">
+            <label>
+              <span>Username</span>
+              <input id="usernameInput" type="text" placeholder="sri" value="sri" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input id="passwordInput" type="password" placeholder="letswork" value="letswork" required />
+            </label>
+            <button type="submit">Login</button>
+            <p class="error-text" id="loginError"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="app-panel hidden" id="appPanel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Focus Dashboard</p>
+            <h1 id="welcomeHeading">Sri's Work Pulse</h1>
+            <p id="activeStatus">Loading current session...</p>
+          </div>
+          <div class="date-controls">
+            <label>
+              <span>View Date</span>
+              <input id="dateInput" type="date" />
+            </label>
+            <button id="refreshButton" class="secondary-btn">Refresh</button>
+          </div>
+        </header>
+
+        <section class="hero-strip">
+          <article class="stat-card sunrise">
+            <p>Total Work</p>
+            <strong id="todayWork">0h 0m</strong>
+            <span>Across the selected day</span>
+          </article>
+          <article class="stat-card mint">
+            <p>Completed Hours</p>
+            <strong id="todayCompleted">0</strong>
+            <span>Full 1-hour check-ins saved</span>
+          </article>
+          <article class="stat-card ember">
+            <p>Pause Time</p>
+            <strong id="todayPause">0m</strong>
+            <span>Total tracked break duration</span>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Selected Day</p>
+                <h2 id="dayTitle">Hour-wise log</h2>
+              </div>
+            </div>
+            <div class="timeline-list" id="dayTimeline"></div>
+          </article>
+
+          <article class="panel-card">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Recent Days</p>
+                <h2>Day-wise momentum</h2>
+              </div>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

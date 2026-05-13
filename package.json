@@ -1,0 +1,13 @@
+{
+  "name": "productive-plus",
+  "version": "0.1.0",
+  "description": "Always-on-top desktop work motivator with a browser dashboard.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/start-electron.js",
+    "dev": "node scripts/start-electron.js"
+  },
+  "dependencies": {
+    "electron": "^35.0.0"
+  }
+}
